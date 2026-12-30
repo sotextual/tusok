@@ -1,3 +1,5 @@
+<img src=".github/banner.svg" width="100%" alt="Tusok. A Roblox game about running a street-food cart in Manila.">
+
 # tusok
 # TUSOK! — TAFT CART / Complete rebuild
 
