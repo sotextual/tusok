@@ -28,6 +28,16 @@ local ok,reason=R.affordableChange(C.INITIAL_COINS,{[20]=1,[5]=1},25,50)
 check(ok and reason=='ok','tenders correct 25')
 check(not R.affordableChange(C.INITIAL_COINS,{[20]=1},25,50),'wrong change fails')
 check(not R.affordableChange(C.INITIAL_COINS,{[50]=2},25,125),'phantom coins fail')
+-- The vendor pays for a full three-portion pack, never a partial top-up.
+local function restock(stock,cooking)
+ return R.canRestock(stock,C.RESTOCK_COST,C.RESTOCK_COST,C.RESTOCK_QUANTITY,C.MAX_STOCK,'kwek',cooking)
+end
+check(restock(7),'exactly three spaces can take the full pack')
+check(not restock(8),'two spaces cannot take the full pack')
+check(not restock(9),'one space cannot take the full pack')
+check(not restock(7,{food='kwek',stage='READY'}),'keep room for a cancelled portion')
+check(restock(7,{food='kwek',stage='FRYING'}),'fried food cannot return to stock')
+check(restock(7,{food='fishball',stage='READY'}),'other foods reserve their own stock')
 local originalSum=0
 for denom,n in pairs(C.INITIAL_COINS) do originalSum=originalSum+denom*n end
 check(originalSum==C.INITIAL_CASH,'drawer and initial cash consistent')

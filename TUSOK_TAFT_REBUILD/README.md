@@ -17,7 +17,7 @@ This is a ground-up, **solo-vendor** rework of the original TUSOK! prototype. It
 9. Click **DRAIN / PATULUIN** twice. The cooked batch moves to the ready tray.
 10. Choose **SUKA** and click **SERVE / SUKLI**.
 11. Count **₱20 + ₱5** by clicking the denomination buttons, then **IBIGAY ANG SUKLI**.
-12. Repeat for all 8 customers. You can batch-cook ahead and purchase 3 more raw portions for ₱28 in the inventory card.
+12. Repeat for all 8 customers. You can batch-cook ahead and purchase 3 more raw portions for ₱28 in the inventory card. The full pack must fit. A portion waiting to drop still needs space in case you cancel.
 
 ### What the customer actually cares about
 
@@ -74,7 +74,7 @@ The server validates the food, cooking timer, flip state, prepared inventory, sa
 
 ### Run offline verification (optional)
 
-Requires Python 3, `lxml` and a Lua TeX interpreter (`texlua`, `texluac`). `tests/run_offline.py` alone also works with `lua5.4`, `lua` or `luajit`, or with no Lua binary at all after `pip install lupa`; that is how CI runs the 217 rule assertions on every push. From this directory:
+Requires Python 3, `lxml` and a Lua TeX interpreter (`texlua`, `texluac`). `tests/run_offline.py` alone also works with `lua5.4`, `lua` or `luajit`, or with no Lua binary at all after `pip install lupa`; that is how CI runs the rule assertions on every push. From this directory:
 
 ```
 python build_place.py

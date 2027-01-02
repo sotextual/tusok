@@ -58,8 +58,10 @@ function R.payFromDrawer(drawer,amount)
  if take(1,amount) then return nextDrawer end
  return nil
 end
-function R.canRestock(stock,cash,cost,qty,maxStock)
- return type(stock)=="number" and stock<maxStock and cash>=cost and qty>0
+function R.canRestock(stock,cash,cost,qty,maxStock,food,cooking)
+ -- Cancelling before the drop returns one portion to this food's raw stock.
+ local reserved=cooking and cooking.food==food and cooking.stage=="READY" and 1 or 0
+ return type(stock)=="number" and cash>=cost and qty>0 and stock+reserved+qty<=maxStock
 end
 function R.readyToLift(elapsed)
  return type(elapsed)=="number" and elapsed>=0

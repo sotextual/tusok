@@ -185,14 +185,14 @@ end
 local function restock(food)
  if not Config.FOOD[food] then return end
  if not Rules.canRestock(shift.stock[food],shift.cash,Config.RESTOCK_COST,
-  Config.RESTOCK_QUANTITY,Config.MAX_STOCK) then
-  notify("Kulang sa kaha o puno na ang stock.");return
+  Config.RESTOCK_QUANTITY,Config.MAX_STOCK,food,shift.cooking) then
+  notify("Kulang sa kaha o walang puwang para sa 3 portions.");return
  end
  local paidDrawer=Rules.payFromDrawer(shift.coins,Config.RESTOCK_COST)
  if not paidDrawer then notify("Walang eksaktong ₱28 sa kaha. Kailangan ng barya.");return end
  shift.coins=paidDrawer
  shift.cash-=Config.RESTOCK_COST;shift.spent+=Config.RESTOCK_COST
- shift.stock[food]=math.min(Config.MAX_STOCK,shift.stock[food]+Config.RESTOCK_QUANTITY)
+ shift.stock[food]+=Config.RESTOCK_QUANTITY
  notify("+3 portions: "..Config.FOOD[food].label..". ₱28 gastos.")
  sync()
 end

@@ -1,6 +1,6 @@
 name: Vendor rules
 
-# Runs the 217 headless sale-rule assertions on every push and pull request.
+# Runs the headless sale-rule assertions on every push and pull request.
 on:
   push:
   pull_request:
